@@ -70,7 +70,7 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
 - [ ] **5. Dataset, DataLoader und Augmentation** (3 h, Raster 4)
     - PyTorch-`Dataset`, das Bild und Alter (optional Geschlecht) zurückgibt.
     - Augmentation nur fürs Training: kleine Rotation (±15°), leichte Verschiebung und Zoom, Helligkeit und Kontrast.
-    - Begründen, was ihr **nicht** macht: kein vertikales Spiegeln. Beim horizontalen Spiegeln würden aus linken Händen rechte, die im Datensatz nicht vorkommen.
+    - Begründen, was ihr **nicht** macht: kein vertikales Spiegeln. Beim horizontalen Spiegeln würden aus linken Händen rechte. Laut EDA kommen rechte Hände nur vereinzelt vor (z. B. ID 12077), darum abwägen, ob Spiegeln hilft oder schadet.
     - Zur Kontrolle ein paar augmentierte Bilder plotten.
 - [ ] **6. Trainingsloop** (3 h)
     - Wie in Woche 4 empfohlen: Seed setzen, geräteunabhängiger Code, bestes Modell als Checkpoint in Drive speichern, Early Stopping, Lernkurven plotten.
