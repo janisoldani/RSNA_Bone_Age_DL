@@ -57,7 +57,7 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
     - 70 / 15 / 15 aus den 12'611 Trainingsbildern. Die 200 Kaggle-Testbilder haben kein Label und fallen weg.
     - Stratifiziert nach Altersgruppe × Geschlecht, damit alle drei Teile gleich verteilt sind.
     - Als `split.csv` ins Repository speichern. Beide verwenden ab dann nur noch diese Datei.
-- [ ] **3. Metriken, Loss und Baseline** (1.5 h, Raster 3 und 5)
+- [x] **3. Metriken, Loss und Baseline** (1.5 h, Raster 3 und 5)
     - Hauptmetrik **MAE in Monaten**: direkt verständlich («liegt im Schnitt 9 Monate daneben»). Zusätzlich RMSE und R².
     - Loss: **L1 (MAE)**, passend zur Metrik und robust gegen Ausreisser. Als Alternative MSE oder Huber nennen.
     - Baseline: Immer den Mittelwert vorhersagen, und den Mittelwert pro Geschlecht. Diese MAE muss jedes Netz klar schlagen.
