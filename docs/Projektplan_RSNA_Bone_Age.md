@@ -47,13 +47,13 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
 
 ### Phase 1 – Daten (18.–24.11.)
 
-- [ ] **1. Datenanalyse abschliessen** (3 h, Raster 1)
+- [x] **1. Datenanalyse abschliessen** (3 h, Raster 1)
     - Eure zwei EDA-Notebooks zu einem zusammenführen.
     - Beispielbilder pro Altersgruppe zeigen, z.B. 2, 6, 10, 14 und 18 Jahre.
     - Bildgrössen, Seitenverhältnisse und Helligkeit an rund 500 Bildern prüfen.
     - Ausreisser suchen: verdrehte, invertierte oder sehr dunkle Bilder, Beschriftungen im Bild.
     - Diskussion: wenig Bilder unter 2 und über 17 Jahren, 54 % Jungen und 46 % Mädchen.
-- [ ] **2. Train/Val/Test-Split** (1.5 h, Raster 2)
+- [x] **2. Train/Val/Test-Split** (1.5 h, Raster 2)
     - 70 / 15 / 15 aus den 12'611 Trainingsbildern. Die 200 Kaggle-Testbilder haben kein Label und fallen weg.
     - Stratifiziert nach Altersgruppe × Geschlecht, damit alle drei Teile gleich verteilt sind.
     - Als `split.csv` ins Repository speichern. Beide verwenden ab dann nur noch diese Datei.
