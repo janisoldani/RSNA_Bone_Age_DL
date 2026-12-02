@@ -31,8 +31,10 @@ Nicht im Repository, weil zu gross: die verkleinerten Bilder (`data/bilder_256/`
 | 15 | Bilder auf 256 × 256 Pixel verkleinern | lokal |
 | 16 | Dataset, DataLoader und Augmentation | Colab (GPU) |
 | 17 | Trainingsloop | Colab (GPU) |
+| 18 | Vortrainiertes Modell: ResNet18 | Colab (GPU) |
+| – | Experimentierjournal | – |
 
-Die Abschnitte folgen der Reihenfolge des Bewertungsrasters. Weitere Abschnitte (Modelle, Parameterstudien, Auswertung) folgen.
+Die Abschnitte folgen der Reihenfolge des Bewertungsrasters. Weitere Abschnitte (eigenes CNN, Parameterstudien, Auswertung) folgen.
 
 ## Ausführen
 
@@ -49,7 +51,7 @@ Beim ersten Ausführen lädt `kagglehub` den Datensatz herunter (ca. 9 GB). Absc
 
 ### Teil 2: Colab (ab Abschnitt 16)
 
-1. In Google Drive den Ordner `MyDrive/RSNA_Bone_Age/` anlegen und `data/bilder_256.zip` und `data/split.csv` hochladen.
+1. In Google Drive unter «Meine Ablage» (englisch «My Drive») den Ordner `RSNA_Bone_Age` anlegen und `data/bilder_256.zip` (nicht entpacken) und `data/split.csv` hochladen. In Colab heisst der Pfad dann `/content/drive/MyDrive/RSNA_Bone_Age/`.
 2. Notebook in Colab öffnen: [rsna_bone_age.ipynb in Colab](https://colab.research.google.com/github/janisoldani/RSNA_Bone_Age_DL/blob/main/notebooks/rsna_bone_age.ipynb)
 3. Laufzeittyp **GPU** wählen und das Notebook **ab Abschnitt 16** ausführen. Die Abschnitte 1–15 brauchen die Originalbilder und werden in Colab nicht ausgeführt.
 
