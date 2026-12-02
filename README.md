@@ -32,9 +32,10 @@ Nicht im Repository, weil zu gross: die verkleinerten Bilder (`data/bilder_256/`
 | 16 | Dataset, DataLoader und Augmentation | Colab (GPU) |
 | 17 | Trainingsloop | Colab (GPU) |
 | 18 | Vortrainiertes Modell: ResNet18 | Colab (GPU) |
+| 19 | Eigenes CNN | Colab (GPU) |
 | – | Experimentierjournal | – |
 
-Die Abschnitte folgen der Reihenfolge des Bewertungsrasters. Weitere Abschnitte (eigenes CNN, Parameterstudien, Auswertung) folgen.
+Die Abschnitte folgen der Reihenfolge des Bewertungsrasters. Weitere Abschnitte (Parameterstudien, Auswertung) folgen.
 
 ## Ausführen
 
