@@ -61,18 +61,18 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
     - Hauptmetrik **MAE in Monaten**: direkt verständlich («liegt im Schnitt 9 Monate daneben»). Zusätzlich RMSE und R².
     - Loss: **L1 (MAE)**, passend zur Metrik und robust gegen Ausreisser. Als Alternative MSE oder Huber nennen.
     - Baseline: Immer den Mittelwert vorhersagen, und den Mittelwert pro Geschlecht. Diese MAE muss jedes Netz klar schlagen.
-- [ ] **4. Bilder verkleinern** (2 h, Raster 2)
+- [x] **4. Bilder verkleinern** (2 h, Raster 2)
     - Alle Bilder einmal lokal auf z.B. 256 px verkleinern und als ZIP in Google Drive legen.
     - Grund: Die Originale sind mehrere GB gross. Verkleinert lädt Colab sie in Minuten und das Training wird viel schneller.
 
 ### Phase 2 – Pipeline und erstes Modell (25.11.–1.12.)
 
-- [ ] **5. Dataset, DataLoader und Augmentation** (3 h, Raster 4)
+- [x] **5. Dataset, DataLoader und Augmentation** (3 h, Raster 4)
     - PyTorch-`Dataset`, das Bild und Alter (optional Geschlecht) zurückgibt.
     - Augmentation nur fürs Training: kleine Rotation (±15°), leichte Verschiebung und Zoom, Helligkeit und Kontrast.
     - Begründen, was ihr **nicht** macht: kein vertikales Spiegeln. Beim horizontalen Spiegeln würden aus linken Händen rechte. Laut EDA kommen rechte Hände nur vereinzelt vor (z. B. ID 12077), darum abwägen, ob Spiegeln hilft oder schadet.
     - Zur Kontrolle ein paar augmentierte Bilder plotten.
-- [ ] **6. Trainingsloop** (3 h)
+- [x] **6. Trainingsloop** (3 h)
     - Wie in Woche 4 empfohlen: Seed setzen, geräteunabhängiger Code, bestes Modell als Checkpoint in Drive speichern, Early Stopping, Lernkurven plotten.
     - Als Funktion schreiben, die ihr für alle Experimente wiederverwendet.
 - [ ] **7. Vortrainiertes Modell** (4 h, Raster 6)
@@ -115,15 +115,15 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
 
 ## Notebook-Struktur und Experimentierjournal
 
-Drei Notebooks, nummeriert in der Reihenfolge des Bewertungsrasters. Die README im Repository verlinkt sie und erklärt die Reihenfolge.
+Wir geben **ein einziges Notebook** ab (`notebooks/01_daten.ipynb`, wird vor der Abgabe passend umbenannt). Die Abschnitte folgen der Reihenfolge des Bewertungsrasters:
 
-| Notebook | Inhalt | Rasterpunkte | Läuft in |
+| Teil | Inhalt | Rasterpunkte | Läuft in |
 | --- | --- | --- | --- |
-| `01_daten.ipynb` | Datensatzanalyse, Split, Metriken, Loss, Baseline, Verkleinern der Bilder | 1, 2, 3, 5 | lokal (VS Code) |
-| `02_training.ipynb` | Dataset, Augmentation, Trainingsloop, ResNet18, eigenes CNN, Parameterstudien, Journal | 4, 6, 7, 9 | Colab (GPU) |
-| `03_auswertung.ipynb` | Vergleich auf dem Test-Set, Fehleranalyse, Fairness, Grad-CAM, Fazit | 8, 10, 11 | Colab (GPU) |
+| Daten | Datensatzanalyse, Split, Metriken, Loss, Baseline, Verkleinern der Bilder | 1, 2, 3, 5 | lokal (VS Code) |
+| Training | Dataset, Augmentation, Trainingsloop, ResNet18, eigenes CNN, Parameterstudien, Journal | 4, 6, 7, 9 | Colab (GPU) |
+| Auswertung | Vergleich auf dem Test-Set, Fehleranalyse, Fairness, Grad-CAM, Fazit | 8, 10, 11 | Colab (GPU) |
 
-Das Experimentierjournal ist eine Tabelle am Ende von `02_training.ipynb`. Nach jedem Lauf kommt eine Zeile dazu:
+Das Experimentierjournal ist eine Tabelle am Ende des Trainingsteils. Nach jedem Lauf kommt eine Zeile dazu:
 
 | Nr. | Datum | Modell | Was geändert? | Erwartung | Val-MAE (Monate) | Erkenntnis |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -150,5 +150,5 @@ Das grösste Risiko ist die begrenzte Colab-GPU-Zeit in Phase 3. Deshalb trainie
 Fragen an den Dozenten, am besten am 25.11. im Unterricht:
 
 - [ ] Gibt es für die «vorgegebene Struktur» des Notebooks eine Vorlage auf Moodle, oder reicht die Gliederung nach dem Bewertungsraster?
-- [ ] Ist eine Abgabe mit drei Notebooks in Ordnung, oder soll es ein einziges sein?
+- [x] Ist eine Abgabe mit drei Notebooks in Ordnung, oder soll es ein einziges sein? → **Ein einziges Notebook** (Entscheid 2.12.).
 - [ ] Reicht beim eigenen CNN ein kleines Netz, das schlechter ist als ResNet18, solange es begründet und analysiert ist?
