@@ -115,7 +115,7 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
 
 ## Notebook-Struktur und Experimentierjournal
 
-Wir geben **ein einziges Notebook** ab (`notebooks/01_daten.ipynb`, wird vor der Abgabe passend umbenannt). Die Abschnitte folgen der Reihenfolge des Bewertungsrasters:
+Wir geben **ein einziges Notebook** ab (`notebooks/rsna_bone_age.ipynb`). Die Abschnitte folgen der Reihenfolge des Bewertungsrasters:
 
 | Teil | Inhalt | Rasterpunkte | Läuft in |
 | --- | --- | --- | --- |
