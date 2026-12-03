@@ -10,7 +10,7 @@ Das Notebook erkennt von selbst, dass es lokal läuft (`Umgebung: lokal`), und n
 
 ### 1. Voraussetzungen
 
-- **NVIDIA-Treiber aktualisieren:** über die NVIDIA App oder [nvidia.com/drivers](https://www.nvidia.com/drivers). Die PyTorch-Version mit CUDA 13 braucht einen aktuellen Treiber.
+- **NVIDIA-Treiber aktualisieren:** über die NVIDIA App oder [nvidia.com/drivers](https://www.nvidia.com/drivers). Die PyTorch-Version mit CUDA 13.2 braucht einen aktuellen Treiber (getestet mit 610.88).
 - **Git für Windows** und **Python 3.11** installiert. Prüfen in PowerShell:
 
 ```powershell
@@ -29,12 +29,13 @@ git clone https://github.com/janisoldani/RSNA_Bone_Age_DL.git
 cd RSNA_Bone_Age_DL
 py -3.11 -m venv .venv
 .venv\Scripts\activate
-pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu130
+pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
 pip install -r requirements.txt
 ```
 
 - Meldet `activate` einen Fehler wegen Skripten: einmal `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` ausführen und `activate` wiederholen.
 - PyTorch **zuerst** installieren, wie oben. Sonst installiert `requirements.txt` die CPU-Version.
+- Der Index muss `cu132` sein: Unter `cu130` gibt es `torch==2.15.0` nicht.
 
 ### 3. Prüfen, ob PyTorch die GPU sieht
 
@@ -45,7 +46,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available(), tor
 Erwartet:
 
 ```
-2.15.0+cu130 True NVIDIA GeForce RTX 2060 SUPER
+2.15.0+cu132 True NVIDIA GeForce RTX 2060 SUPER
 ```
 
 
@@ -76,6 +77,17 @@ Damit ein Lauf, der in Colab begonnen hat, beim letzten Stand weitermacht statt 
 3. Im Repository einen Ordner `checkpoints\` anlegen (auf derselben Ebene wie `data\` und `notebooks\`) und die Dateien hineinlegen.
 
 `checkpoints/` ist in `.gitignore`. Die Checkpoints liegen lokal also nur auf diesem PC.
+
+### Checkpoints zwischen Rechnern abgleichen
+
+Checkpoints werden **nicht** automatisch abgeglichen: Colab speichert in Google Drive (`RSNA_Bone_Age/checkpoints/`), lokal landen sie in `checkpoints\` des jeweiligen PCs. Fehlt ein Checkpoint, trainiert `trainiere` den Lauf **von vorne**. Das kostet Zeit und in Colab knappe GPU-Zeit.
+
+- **Vor dem Training** (auf jedem Rechner und in Colab): Prüfen, ob alle Checkpoints der bisherigen Läufe da sind. Die Übersicht steht im Projektlog unter «Checkpoints».
+- **Nach dem Training** lokal: die neuen oder geänderten `.pt`-Dateien nach Google Drive in `RSNA_Bone_Age/checkpoints/` hochladen (vorhandene ersetzen).
+- **Nach dem Training** in Colab: die neuen Dateien aus Drive auf die PCs herunterladen, die weitertrainieren.
+- Danach die Übersicht im Projektlog nachführen.
+
+Google Drive ist die gemeinsame Ablage. Dort soll immer der neueste Stand aller Läufe liegen.
 
 ## Training starten
 
@@ -114,6 +126,7 @@ git commit -m "Training lokal: <was gelaufen ist>"
 git push
 ```
 
+3. Neue Checkpoints nach Google Drive hochladen (siehe «Checkpoints zwischen Rechnern abgleichen»).
 
 **Wichtig:** Solange auf dem Gaming-PC trainiert wird, ändert niemand sonst das Notebook. Sonst gibt es zwei Versionen derselben Datei, die sich nicht einfach zusammenführen lassen.
 
@@ -121,7 +134,7 @@ git push
 
 | Problem | Lösung |
 | --- | --- |
-| `torch.cuda.is_available()` gibt `False` | Treiber aktualisieren. Prüfen, ob wirklich die CUDA-Version installiert ist (`torch.__version__` endet auf `+cu130`, nicht auf `+cpu`). |
+| `torch.cuda.is_available()` gibt `False` | Treiber aktualisieren. Prüfen, ob wirklich die CUDA-Version installiert ist (`torch.__version__` endet auf `+cu132`, nicht auf `+cpu`). |
 | `AssertionError: Bilder oder split.csv unvollständig` | Bilder nicht oder im falschen Ordner entpackt (Schritt 4). |
 | `CUDA out of memory` | Andere Programme schliessen, die die GPU brauchen (Spiele, Browser mit Videos). Hilft das nicht, Bescheid geben: Dann verkleinern wir die Batchgrösse. |
 | Kernel `.venv` erscheint nicht in VS Code | VS Code neu starten oder *Python: Select Interpreter* → `.venv\Scripts\python.exe` wählen. |

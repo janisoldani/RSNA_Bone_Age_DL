@@ -75,14 +75,14 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
 - [x] **6. Trainingsloop** (3 h)
     - Wie in Woche 4 empfohlen: Seed setzen, geräteunabhängiger Code, bestes Modell als Checkpoint in Drive speichern, Early Stopping, Lernkurven plotten.
     - Als Funktion schreiben, die ihr für alle Experimente wiederverwendet.
-- [ ] **7. Vortrainiertes Modell** (4 h, Raster 6)
+- [x] **7. Vortrainiertes Modell** (4 h, Raster 6)
     - ResNet18 mit ImageNet-Gewichten, letzte Schicht durch einen Ausgang ersetzen (1 Zahl statt 1000 Klassen).
     - Graustufen auf 3 Kanäle duplizieren, Bildgrösse 224.
     - Zuerst nur 2–3 Epochen als Test, dann länger trainieren.
 
 ### Phase 3 – Eigenes Modell und Experimente (2.–8.12.)
 
-- [ ] **8. Eigenes CNN** (4 h, Raster 7)
+- [x] **8. Eigenes CNN** (4 h, Raster 7)
     - Klein anfangen: 4–5 Blöcke aus Faltung, BatchNorm, ReLU und Pooling, danach Global Average Pooling und 1 Ausgang.
     - Jede Designentscheidung kurz begründen (Folien Woche 2 und 4).
 - [ ] **9. Parameterstudien** (8 h, Raster 9)
