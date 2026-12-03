@@ -92,6 +92,7 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
         - Geschlecht als Zusatz-Input ja / nein
         - Lernrate (z.B. 1e-3 vs. 1e-4) oder eingefroren vs. ganz nachtrainiert
     - Jeden Lauf sofort im Experimentierjournal eintragen.
+    - **Entscheid 3.12. (Abschnitt 20 im Notebook):** an ResNet18, je ein Faktor gegenüber der Startkonfiguration: Seed-Wiederholung (misst den Zufall), Geschlecht als Zusatz-Input, Augmentation aus, 128 statt 224 Pixel, ohne ImageNet-Vortraining. Dazu das eigene CNN auf 60 Epochen verlängert und zum Schluss eine Kombination der Faktoren, die geholfen haben.
 
 ### Phase 4 – Auswertung (9.–14.12.)
 
