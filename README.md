@@ -56,7 +56,7 @@ Beim ersten Ausführen lädt `kagglehub` den Datensatz herunter (ca. 9 GB). Absc
 2. Notebook in Colab öffnen: [rsna_bone_age.ipynb in Colab](https://colab.research.google.com/github/janisoldani/RSNA_Bone_Age_DL/blob/main/notebooks/rsna_bone_age.ipynb)
 3. Laufzeittyp **GPU** wählen und das Notebook **ab Abschnitt 16** ausführen. Die Abschnitte 1–15 brauchen die Originalbilder und werden in Colab nicht ausgeführt.
 
-Der Trainingsteil ist eigenständig: Er bindet Google Drive ein, entpackt die Bilder nach `/content` und speichert die Checkpoints in `MyDrive/RSNA_Bone_Age/checkpoints/`. Lokal läuft er ebenfalls, dann aber auf der CPU und entsprechend langsam.
+Der Trainingsteil ist eigenständig: Er bindet Google Drive ein, entpackt die Bilder nach `/content` und speichert die Checkpoints in `MyDrive/RSNA_Bone_Age/checkpoints/`. Lokal läuft er ebenfalls: mit NVIDIA-GPU etwa gleich schnell wie in Colab (Anleitung: [docs/Training_lokal_mit_GPU.md](docs/Training_lokal_mit_GPU.md)), ohne GPU auf der CPU und entsprechend langsam.
 
 ## Ergebnisse
 
