@@ -4,7 +4,7 @@ Janis Oldani, Miro Blenke · erstellt 18.11.2026
 
 Ziel: Knochenalter in Monaten aus Handröntgenbildern schätzen (RSNA Bone Age, 12'611 Bilder) und ein vortrainiertes Netz mit einem eigenen CNN vergleichen. Abgabe: **18.12.2026, 12 Uhr** auf Moodle oder als öffentlicher GitHub-Link. Internes Ziel: 17.12. abends.
 
-Der aktuelle Stand und der Verlauf stehen im [Projektlog](Projektlog.md), die Ergebnisse in der [README](../README.md) und im Notebook.
+Die Ergebnisse stehen in der [README](../README.md) und im Notebook.
 
 ## Bewertungsraster
 

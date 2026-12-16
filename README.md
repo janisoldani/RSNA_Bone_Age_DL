@@ -49,7 +49,6 @@ Weitere Dateien:
 | --- | --- |
 | [`data/split.csv`](data/split.csv) | Fester Train/Val/Test-Split |
 | [`docs/Projektplan_RSNA_Bone_Age.md`](docs/Projektplan_RSNA_Bone_Age.md) | Ziel, Bewertungsraster, Zeitplan, Schritte |
-| [`docs/Projektlog.md`](docs/Projektlog.md) | Aktueller Stand, Checkpoints, Verlauf der Arbeit |
 | [`requirements.txt`](requirements.txt) | Python-Pakete |
 
 Nicht im Repository, weil zu gross: die verkleinerten Bilder (`data/bilder_256/`, ca. 220 MB) und die Checkpoints der Modelle (`checkpoints/`).
