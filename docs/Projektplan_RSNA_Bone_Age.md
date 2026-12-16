@@ -85,7 +85,7 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
 - [x] **8. Eigenes CNN** (4 h, Raster 7)
     - Klein anfangen: 4–5 Blöcke aus Faltung, BatchNorm, ReLU und Pooling, danach Global Average Pooling und 1 Ausgang.
     - Jede Designentscheidung kurz begründen (Folien Woche 2 und 4).
-- [ ] **9. Parameterstudien** (8 h, Raster 9)
+- [x] **9. Parameterstudien** (8 h, Raster 9)
     - 3–4 Faktoren wählen und jeweils nur einen verändern. Vorschläge:
         - Augmentation an / aus
         - Bildgrösse 128 vs. 224
@@ -93,17 +93,18 @@ Die Stunden sind geschätzte gemeinsame Arbeitszeit, ohne GPU-Wartezeit. Hakt je
         - Lernrate (z.B. 1e-3 vs. 1e-4) oder eingefroren vs. ganz nachtrainiert
     - Jeden Lauf sofort im Experimentierjournal eintragen.
     - **Entscheid 3.12. (Abschnitt 20 im Notebook):** an ResNet18, je ein Faktor gegenüber der Startkonfiguration: Seed-Wiederholung (misst den Zufall), Geschlecht als Zusatz-Input, Augmentation aus, 128 statt 224 Pixel, ohne ImageNet-Vortraining. Dazu das eigene CNN auf 60 Epochen verlängert und zum Schluss eine Kombination der Faktoren, die geholfen haben.
+    - **Entscheid 16.12. (20i):** Nur das Geschlecht hat geholfen. Darum 20c bis höchstens 50 Epochen fortgesetzt (`resnet18_kombi`, Val-MAE 8.52) = beste Variante.
 
 ### Phase 4 – Auswertung (9.–14.12.)
 
-- [ ] **10. Performancevergleich** (2 h, Raster 8)
+- [x] **10. Performancevergleich** (2 h, Raster 8)
     - Tabelle: Baseline, ResNet18, eigenes CNN, beste Variante, jeweils MAE auf dem **Test-Set**. Das Test-Set erst hier zum ersten Mal verwenden.
     - Lernkurven nebeneinander und interpretieren.
-- [ ] **11. Fehleranalyse** (3 h, Raster 10)
+- [x] **11. Fehleranalyse** (3 h, Raster 10)
     - Vorhersage gegen echtes Alter plotten.
     - MAE pro Altersgruppe und pro Geschlecht (Fairness, Woche 7). Bestätigt sich die Vermutung zu den Rändern?
     - Die 10 schlechtesten Vorhersagen als Bilder zeigen und mögliche Ursachen diskutieren.
-- [ ] **12. Bonus: Grad-CAM** (2 h, Raster 11)
+- [x] **12. Bonus: Grad-CAM** (2 h, Raster 11)
     - Zeigen, auf welche Bildbereiche das Netz schaut, z.B. Wachstumsfugen oder Handwurzel.
 
 ### Phase 5 – Abschluss (15.–17.12.)
