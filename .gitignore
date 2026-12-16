@@ -219,9 +219,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Verkleinerte Bilder (zu gross fürs Repository, liegen in Google Drive)
+# Verkleinerte Bilder (zu gross fürs Repository, entstehen in Abschnitt 15)
 data/bilder_*/
 data/bilder_*.zip
 
-# Checkpoints der Modelle (gross, liegen in Colab in Google Drive)
+# Checkpoints der Modelle (gross, für die Abgabe nicht nötig)
 checkpoints/
+
