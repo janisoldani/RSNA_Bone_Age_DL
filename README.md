@@ -2,13 +2,13 @@
 
 FHNW, Modul Deep Learning (HS26) · Janis Oldani, Miro Blenke
 
-Aus einem Röntgenbild der linken Hand schätzen wir das **Knochenalter in Monaten** (Regression). Wir vergleichen ein auf ImageNet vortrainiertes **ResNet18** mit einem **eigenen CNN**, untersuchen in einer Parameterstudie, welche Entscheide wie viel bringen, und analysieren die Fehler des besten Modells.
+Aus einem Röntgenbild der Hand schätzen wir das **Knochenalter in Monaten** (Regression). Wir vergleichen ein auf ImageNet vortrainiertes **ResNet18** mit einem **eigenen CNN**.
 
-**Daten:** [RSNA Bone Age](https://www.kaggle.com/datasets/kmader/rsna-bone-age) auf Kaggle, 12'611 Röntgenbilder mit Knochenalter (1–228 Monate) und Geschlecht. Fester Split 70/15/15 (Train/Val/Test), stratifiziert nach Altersgruppe und Geschlecht.
+**Das ganze Projekt steht in einem Notebook:** [`notebooks/rsna_bone_age.ipynb`](notebooks/rsna_bone_age.ipynb). Alle Ausgaben sind gespeichert, es muss nichts ausgeführt werden. Falls GitHub das Notebook nicht anzeigt: [nbviewer](https://nbviewer.org/github/janisoldani/RSNA_Bone_Age_DL/blob/main/notebooks/rsna_bone_age.ipynb) oder [Colab](https://colab.research.google.com/github/janisoldani/RSNA_Bone_Age_DL/blob/main/notebooks/rsna_bone_age.ipynb).
 
 ## Ergebnis
 
-MAE in Monaten (kleiner ist besser). Das Test-Set (1'892 Bilder) wurde erst ganz am Schluss und nur einmal verwendet.
+Daten: [RSNA Bone Age](https://www.kaggle.com/datasets/kmader/rsna-bone-age), 12'611 Bilder, fester Split 70/15/15, stratifiziert nach Altersgruppe und Geschlecht. MAE in Monaten, das Test-Set (1'892 Bilder) wurde einmal am Schluss ausgewertet.
 
 | Modell | Val-MAE | Test-MAE | Test-R² |
 | --- | --- | --- | --- |
@@ -17,53 +17,27 @@ MAE in Monaten (kleiner ist besser). Das Test-Set (1'892 Bilder) wurde erst ganz
 | Eigenes CNN (2.4 Mio. Parameter) | 10.03 | 9.71 | 0.908 |
 | **ResNet18 mit Geschlecht als Zusatz-Input** | **8.52** | **8.55** | **0.928** |
 
-- Am meisten bringt das ImageNet-Vortraining (2.5 Monate), dann 224 statt 128 Pixel (1.1) und das Geschlecht als Zusatz-Input (1.0). Die Lernrate 1e-4 ist richtig gewählt (1e-3 bzw. 1e-5 sind 0.6 bzw. 1.5 Monate schlechter), die Batchgrösse (16–64) spielt kaum eine Rolle.
-- Beim eigenen CNN ist BatchNorm unverzichtbar: Ohne lernt es gar nichts.
-- 74 % der Testbilder liegen höchstens ein Jahr daneben.
-- Mädchen und Jungen werden gleich genau geschätzt. Ältere Jungen werden aber im Mittel um rund 5 Monate unterschätzt.
-- Die grössten Fehler betreffen meist ungewöhnliche Aufnahmen (wenig Kontrast, falsche Ansicht, auf dem Kopf).
+## Bewertungsraster → Abschnitt im Notebook
 
-## Wo finde ich was?
-
-Das ganze Projekt steht in **einem Notebook**: [`notebooks/rsna_bone_age.ipynb`](notebooks/rsna_bone_age.ipynb) ([in Colab öffnen](https://colab.research.google.com/github/janisoldani/RSNA_Bone_Age_DL/blob/main/notebooks/rsna_bone_age.ipynb)). Alle Ausgaben sind gespeichert. Die Abschnitte folgen dem Bewertungsraster:
-
-| Rasterpunkt | Abschnitt im Notebook |
+| Rasterpunkt | Abschnitt |
 | --- | --- |
 | 1 Datensatzanalyse | 1–10 |
-| 2 Datenaufbereitung und Split | 11, 15 |
+| 2 Datenaufbereitung und Splitting | 11, 15 |
 | 3 Metriken | 12 |
+| 4 Data Augmentation | 16 |
 | 5 Lossfunktion | 13 |
-| 6 Baseline und vortrainiertes Modell (ResNet18) | 14, 18 |
-| 4 Augmentation | 16 |
-| – Trainingsloop | 17 |
-| 7 Eigenes CNN | 19 |
-| 9 Parameterstudien und Experimentierjournal | 20, Journal |
-| 8 Vergleich auf dem Test-Set | 21 |
-| 10 Fehleranalyse und Fairness | 22 |
+| 6 Modellwahl / Baseline-Netzwerk (ResNet18) | 14, 18 |
+| 7 Eigenes Modell-Design | 19, 20k |
+| 8 Performanceanalyse und Vergleich | 21 |
+| 9 Parameterstudien und Experimente | 20, Experimentierjournal |
+| 10 Fehleranalyse | 22 |
 | 11 Bonus: Grad-CAM | 23 |
-| – Fazit (inkl. Data Leakage und Einschränkungen) | am Schluss |
 
-Weitere Dateien:
+Zusammenfassung, Data Leakage und Einschränkungen stehen im Fazit am Schluss des Notebooks.
 
-| Datei | Inhalt |
-| --- | --- |
-| [`data/split.csv`](data/split.csv) | Fester Train/Val/Test-Split |
-| [`docs/Projektplan_RSNA_Bone_Age.md`](docs/Projektplan_RSNA_Bone_Age.md) | Ziel, Bewertungsraster, Zeitplan, Schritte |
-| [`requirements.txt`](requirements.txt) | Python-Pakete |
+## Ausführen (optional)
 
-Nicht im Repository, weil zu gross: die verkleinerten Bilder (`data/bilder_256/`, ca. 220 MB) und die Checkpoints der Modelle (`checkpoints/`).
-
-## Hardware
-
-| Teil | Wo | Hardware |
-| --- | --- | --- |
-| Datenanalyse, Split, Verkleinern der Bilder (1–15) | Laptop, lokal | nur CPU |
-| Training und Auswertung (16–23) | eigener PC mit NVIDIA-GPU, lokal | CPU Intel Core i7-9700F, 32 GB RAM, **GPU NVIDIA GeForce RTX 2060 SUPER (8 GB)** |
-| Erste 7 Epochen von ResNet18 Start | Google Colab | nur CPU (keine GPU verfügbar) |
-
-Software: Python 3.11, PyTorch 2.15 mit CUDA, Mixed Precision auf der GPU. Eine ResNet18-Epoche dauert auf der RTX 2060 SUPER rund 47 Sekunden, auf der Colab-CPU rund 47 Minuten. Alle 18 Trainingsläufe zusammen brauchten rund 5.5 Stunden GPU-Zeit.
-
-## Ausführen
+Training und Auswertung liefen lokal auf einer NVIDIA GeForce RTX 2060 SUPER (Python 3.11, PyTorch 2.15), alle Läufe zusammen rund 5.5 Stunden.
 
 ```bash
 python -m venv .venv
@@ -72,8 +46,5 @@ pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytor
 pip install -r requirements.txt
 ```
 
-- **Abschnitte 1–15** laufen lokal. Beim ersten Ausführen lädt `kagglehub` den Datensatz herunter (ca. 9 GB). Abschnitt 15 erzeugt die verkleinerten Bilder `data/bilder_256/` und `data/bilder_256.zip`.
-- **Ab Abschnitt 16** ist der Trainingsteil eigenständig und braucht nur `split.csv` und die verkleinerten Bilder:
-    - **Lokal mit NVIDIA-GPU:** PyTorch wie oben **vor** `requirements.txt` installieren (sonst kommt die CPU-Version), Bilder nach `data/bilder_256/` entpacken und das Notebook ab Abschnitt 16 ausführen. In der Ausgabe von 16a muss `Gerät: cuda` stehen.
-    - **In Colab:** In Google Drive unter «Meine Ablage» den Ordner `RSNA_Bone_Age` mit `bilder_256.zip` und `split.csv` anlegen, das Notebook in Colab öffnen, Laufzeittyp GPU wählen und ab Abschnitt 16 ausführen. Checkpoints landen in `RSNA_Bone_Age/checkpoints/`.
-- **Fertige Läufe werden nicht neu trainiert:** Liegt ein Checkpoint schon vor, setzt das Training dort fort.
+- **Abschnitte 1–15** laden den Datensatz mit `kagglehub` (ca. 9 GB) und erzeugen die verkleinerten Bilder in `data/bilder_256/`.
+- **Ab Abschnitt 16** braucht der Trainingsteil nur [`data/split.csv`](data/split.csv) und die verkleinerten Bilder. Bilder und Checkpoints sind zu gross fürs Repository.
