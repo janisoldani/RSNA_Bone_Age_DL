@@ -15,7 +15,8 @@ Wir schätzen aus einem Röntgenbild der linken Hand das **Knochenalter in Monat
 │   └── split.csv                 Fester Train/Val/Test-Split (70/15/15)
 ├── docs/
 │   ├── Projektplan_RSNA_Bone_Age.md   Zeitplan, Schritte, Bewertungsraster
-│   └── Projektlog.md                  Aktueller Stand und Verlauf
+│   ├── Projektlog.md                  Aktueller Stand und Verlauf
+│   └── Training_lokal_mit_GPU.md      Anleitung für das Training auf einer eigenen NVIDIA-GPU
 └── requirements.txt              Pakete für die lokale Ausführung
 ```
 
@@ -33,9 +34,14 @@ Nicht im Repository, weil zu gross: die verkleinerten Bilder (`data/bilder_256/`
 | 17 | Trainingsloop | Colab (GPU) |
 | 18 | Vortrainiertes Modell: ResNet18 | Colab (GPU) |
 | 19 | Eigenes CNN | Colab (GPU) |
+| 20 | Parameterstudien | Colab (GPU) |
 | – | Experimentierjournal | – |
+| 21 | Performancevergleich auf dem Test-Set | Colab (GPU) |
+| 22 | Fehleranalyse und Fairness | Colab (GPU) |
+| 23 | Bonus: Grad-CAM | Colab (GPU) |
+| – | Fazit | – |
 
-Die Abschnitte folgen der Reihenfolge des Bewertungsrasters. Weitere Abschnitte (Parameterstudien, Auswertung) folgen.
+Die Abschnitte folgen der Reihenfolge des Bewertungsrasters.
 
 ## Ausführen
 
@@ -60,12 +66,13 @@ Der Trainingsteil ist eigenständig: Er bindet Google Drive ein, entpackt die Bi
 
 ## Ergebnisse
 
-MAE auf dem Validierungsset in Monaten (tiefer ist besser):
+MAE in Monaten (tiefer ist besser). Das Test-Set (1892 Bilder) wurde nur einmal ganz am Schluss verwendet (Abschnitt 21).
 
-| Modell | Val-MAE |
-| --- | --- |
-| Baseline: Median pro Geschlecht | 31.3 |
-| ResNet18 | folgt |
-| Eigenes CNN | folgt |
+| Modell | Val-MAE | Test-MAE | Test-R² |
+| --- | --- | --- | --- |
+| Baseline: Median pro Geschlecht | 31.3 | 31.35 | −0.03 |
+| ResNet18 (ImageNet), Startkonfiguration | 9.51 | 9.13 | 0.915 |
+| Eigenes CNN (2.4 Mio. Parameter, 60 Epochen) | 10.03 | 9.71 | 0.908 |
+| **ResNet18 mit Geschlecht als Zusatz-Input** | **8.52** | **8.55** | **0.928** |
 
-Die endgültigen Werte auf dem Test-Set stehen am Ende im Notebook.
+Wichtigste Erkenntnisse aus Parameterstudie und Fehleranalyse: Das ImageNet-Vortraining bringt am meisten (2.5 Monate), dann die Bildgrösse 224 statt 128 Pixel (1.1) und das Geschlecht als Zusatz-Input (1.0). Mädchen und Jungen werden gleich genau geschätzt, ältere Jungen aber im Mittel um rund 5 Monate unterschätzt. Details und Einschränkungen stehen im Fazit des Notebooks.
